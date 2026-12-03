@@ -13,7 +13,7 @@ Open http://localhost:3000
 
 ## Edit the content
 
-All names, dates, events, venue, dress code, contacts and photos are in `app/data.ts`.
+All names, dates, events, venue, contacts and photos are in `app/data.ts`.
 Images live in `public/photos` and `public/eucalyptus-seal`.
 
 ## Personalised guest links

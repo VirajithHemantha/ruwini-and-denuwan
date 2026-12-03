@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Shirt, Utensils } from "lucide-react";
+import { MapPin, Utensils } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { C, F, invitation as inv } from "../data";
 import type { Guest } from "../guest";
@@ -73,12 +73,12 @@ export default function Invitation({ guest }: { guest?: Guest }) {
 
     // highlight the nav link for the section in view
   useEffect(() => {
-    const ids = [...NAV.map((n) => n.id), "dresscode", "countdown"];
+    const ids = [...NAV.map((n) => n.id), "countdown"];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const id = e.target.id === "dresscode" ? "events" : e.target.id === "countdown" ? "hero" : e.target.id;
+          const id = e.target.id === "countdown" ? "hero" : e.target.id;
           setActive(id);
         });
       },
@@ -301,49 +301,6 @@ export default function Invitation({ guest }: { guest?: Guest }) {
             ))}
           </div>
           <SaveTheDate />
-        </section>
-      </div>
-
-      {/* dress code */}
-      <div className="relative" style={{ zIndex: 2 }}>
-        <section id="dresscode" className="mx-auto max-w-6xl px-6 py-16 sm:px-7 sm:py-24">
-          <SectionTitle eyebrow="What to wear" first="DRESS" accent="CODE" />
-          <Reveal
-            className="mx-auto flex max-w-xl flex-col items-center gap-3 px-8 pb-10 text-center sm:px-12"
-            style={{ ...archCard, paddingTop: "clamp(54px,6vw,78px)" }}
-          >
-            <span className="mb-1 grid h-16 w-16 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.green }}>
-              <Shirt className="h-7 w-7" strokeWidth={1.3} aria-hidden />
-            </span>
-            <h3
-              className="whitespace-pre-line"
-              style={{ fontFamily: F.marcellus, color: C.green, fontSize: "clamp(1.1rem,2.9vw,1.45rem)", lineHeight: 1.3, letterSpacing: "0.08em", textTransform: "uppercase" }}
-            >
-              {inv.dressCode.title}
-            </h3>
-            <span className="my-1 h-px w-10" style={{ background: C.goldLight }} aria-hidden="true" />
-            <p className="max-w-[40ch] whitespace-pre-line text-[0.98rem] leading-[1.7]" style={{ color: C.muted }}>
-              {inv.dressCode.text}
-            </p>
-            <ul className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-4" aria-label="Colour palette for guests">
-              {inv.dressCode.palette.map((c, i) => (
-                <motion.li key={c} initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.08 }}>
-                  <span
-                    className="block rounded-full"
-                    role="img"
-                    aria-label={c}
-                    style={{
-                      width: "clamp(30px, 10.5vw, 48px)",
-                      height: "clamp(30px, 10.5vw, 48px)",
-                      background: c,
-                      border: "1px solid rgba(199, 162, 75, 0.4)",
-                      boxShadow: "0 8px 16px -10px rgba(70,40,30,0.5), inset 0 1px 0 rgba(255,255,255,0.4)",
-                    }}
-                  />
-                </motion.li>
-              ))}
-            </ul>
-          </Reveal>
         </section>
       </div>
 

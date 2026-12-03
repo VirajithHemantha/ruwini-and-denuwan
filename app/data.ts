@@ -31,12 +31,11 @@ export const invitation = {
   brideParents: "Mr & Mrs Gannoruwa",
   groomParents: "Mr & Mrs Wijeweera",
   // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
-  // TODO: wedding date not yet confirmed — update the date part (and dateLong / dateShort / rsvpBy below)
-  weddingStart: "2027-12-12T10:30:00+05:30",
-  weddingEnd: "2027-12-12T16:30:00+05:30",
-  dateLong: "Sunday, December 12, 2027",
-  dateShort: "12 . 12 . 27",
-  rsvpBy: "Kindly respond by the 15th of November 2027",
+  weddingStart: "2027-01-30T10:30:00+05:30",
+  weddingEnd: "2027-01-30T16:30:00+05:30",
+  dateLong: "Saturday, January 30, 2027",
+  dateShort: "30 . 01 . 27",
+  rsvpBy: "Kindly respond by the 15th of January 2027",
   maxGuests: 4,
 
   // Google Apps Script web app URL (ends in /exec) — RSVPs and wishes are saved to the Google Sheet.
@@ -53,11 +52,6 @@ export const invitation = {
     { icon: "utensils", title: "WEDDING CELEBRATION", time: "10:30 AM – 4:30 PM", place: "Hotel Gaga Addara, Peradeniya", detail: "Celebrating with family and friends" },
   ],
 
-  dressCode: {
-    title: "Formal / Traditional",
-    text: "Sarees, osariyas and suits in soft sage, olive green, ivory or gold would be lovely.",
-    palette: ["#4A6151", "#8FA58B", "#F8F3EA", "#D8BE84", "#C7A24B"],
-  },
 
   venue: {
     name: "Hotel Gaga Addara",
