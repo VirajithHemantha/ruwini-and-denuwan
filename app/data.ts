@@ -41,7 +41,7 @@ export const invitation = {
 
   // Google Apps Script web app URL (ends in /exec) — RSVPs and wishes are saved to the Google Sheet.
   // Setup steps are at the top of google-apps-script/Code.gs.
-  sheetsUrl: "",
+  sheetsUrl: "https://script.google.com/macros/s/AKfycbzr6vPI00IV3A8YPWlnLqbhJlsP0ahULY-fEMqSD7N10-aPn97P22cSTqw1Lps5Fcxoww/exec",
 
   // Photos (set to null to show the "Your photo" placeholder)
   heroPhoto: "/photos/hero.webp" as string | null,
